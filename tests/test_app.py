@@ -3,17 +3,23 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
+from tests.support import offline_config
 from tube_grabber.app import build_runtime
 from tube_grabber.cli import main
-from tube_grabber.config import load_config
 from tube_grabber.core.errors import HardwareError
 from tube_grabber.core.models import Pose6D
 from tube_grabber.core.parsing import parse_transfer
 
 
 class ApplicationIntegrationTests(unittest.TestCase):
-    def test_default_fake_runtime_completes_the_full_transfer(self) -> None:
-        runtime = build_runtime(load_config())
+    def setUp(self) -> None:
+        # CLI commands load their own configuration independently of build_runtime.
+        loader = patch("tube_grabber.cli.load_config", side_effect=offline_config)
+        loader.start()
+        self.addCleanup(loader.stop)
+
+    def test_fake_runtime_completes_the_full_transfer(self) -> None:
+        runtime = build_runtime(offline_config())
         try:
             runtime.start(
                 need_arm=True,
@@ -36,7 +42,7 @@ class ApplicationIntegrationTests(unittest.TestCase):
             runtime.close()
 
     def test_scan_refuses_a_wrong_observation_pose(self) -> None:
-        runtime = build_runtime(load_config())
+        runtime = build_runtime(offline_config())
         try:
             runtime.start(
                 need_arm=True,
@@ -57,7 +63,7 @@ class ApplicationIntegrationTests(unittest.TestCase):
             runtime.close()
 
     def test_runtime_moves_to_taught_observation_pose_automatically(self) -> None:
-        runtime = build_runtime(load_config())
+        runtime = build_runtime(offline_config())
         try:
             runtime.start(
                 need_arm=True,
@@ -84,7 +90,7 @@ class ApplicationIntegrationTests(unittest.TestCase):
             runtime.close()
 
     def test_fake_closed_loop_supports_a_non_default_destination(self) -> None:
-        runtime = build_runtime(load_config())
+        runtime = build_runtime(offline_config())
         try:
             runtime.start(
                 need_arm=True,
@@ -102,7 +108,7 @@ class ApplicationIntegrationTests(unittest.TestCase):
         finally:
             runtime.close()
 
-    def test_doctor_passes_in_default_fake_mode(self) -> None:
+    def test_doctor_passes_in_fake_mode(self) -> None:
         self.assertEqual(main(["doctor"]), 0)
 
     def test_cli_fake_transfer_runs_without_prompt(self) -> None:
@@ -118,7 +124,7 @@ class ApplicationIntegrationTests(unittest.TestCase):
         self.assertEqual(result, 0)
 
     def test_plan_transfer_does_not_initialize_or_move_hardware(self) -> None:
-        runtime = build_runtime(load_config())
+        runtime = build_runtime(offline_config())
         try:
             runtime.start(
                 need_arm=True,

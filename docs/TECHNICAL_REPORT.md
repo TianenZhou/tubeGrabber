@@ -1,8 +1,5 @@
 # Geometry-Guided RGB-D Perception for Robotic Test-Tube Manipulation
 
-**SURF-2026-0293** · Xi’an Jiaotong-Liverpool University · School of Advanced Technology  
-Summer Undergraduate Research Fellowship · Supervisor · Yaran Chen
-
 ## Research question
 
 **How can a robot place a tube in a known slot when an occupied rack hides many of its openings?** The four outer corners remain useful even when individual holes disappear. They locate a rigid object with twelve known slot positions. The cap is a different measurement problem: its image gives a direction from the camera, while aligned depth supplies distance along that direction. Both measurements must reach the same robot frame before the gripper can use them.
@@ -13,7 +10,7 @@ The project poster reports **4.7 ± 1.0 mm** mean 3D localisation error across 7
 
 ![System architecture. Rack corners and a physical layout produce twelve slot points. A cap detection and local depth give a cap point. Both pass through the eye-in-hand transform.](figures/perception-architecture.svg)
 
-*Figure 1. The research method presented on the SURF poster. The rack branch estimates a rigid pose from colour landmarks. The tube branch also uses depth. Each produces a point in the wrist-camera frame before the shared hand–eye transformation.*
+*Figure 1. The rack branch estimates a rigid pose from colour landmarks. The tube branch also uses depth. Each produces a point in the wrist-camera frame before the shared hand–eye transformation.*
 
 The D435 is mounted on the wrist of a RealMan dual-arm platform. Moving the arm changes both what the camera sees and the camera’s pose relative to the base. Consequently, converting a point from one observation requires the end-effector pose for that observation. The parallel gripper uses the cap as a grasp reference and a slot centre as a placement reference.
 
@@ -65,15 +62,14 @@ Write $T_{A\leftarrow B}$ for a transform from frame $B$ into frame $A$, and $\t
 
 The runtime calls these frames `base_right`, `end_right` and `camera_rightwrist`. Its geometry module composes the hand–eye transform with the flange pose. Tool-centre offsets enter later during motion planning. [Coordinate transforms](../tube_grabber/vision/geometry.py) · [Motion planner](../tube_grabber/motion/planner.py)
 
-## 4. How the research and runtime implementations relate
+## 4. Comparing the two rack localisation routes
 
 | Source | Rack landmarks | How the source obtains 3D geometry |
 |---|---|---|
-| **SURF poster and position example** | Four ordered outer rack corners. The poster obtains them with YOLO Pose. | Planar PnP recovers a metric rack pose. The example accepts corner pixels directly and reconstructs the 2 × 6 slot grid. |
-| **Historical YOLO Pose revision** | One rack instance has eight labelled points: four outer corners and four nearby screw landmarks. A red mark identifies physical K0. | The checked-in observer projects a calibrated slot grid and intersects its image rays with a fitted depth plane. [Keypoint contract](https://github.com/TianenZhou/tubeGrabber/blob/a5b4f1fba8d7c7e21382d6d518cd919f362f7a99/training/RACK_POSE_CONTRACT.md) · [Historical observer](https://github.com/TianenZhou/tubeGrabber/blob/a5b4f1fba8d7c7e21382d6d518cd919f362f7a99/tube_grabber/vision/pose_pipeline.py) |
+| **Project poster and position example** | Four ordered outer rack corners. The poster obtains them with YOLO Pose. | Planar PnP recovers a metric rack pose. The example accepts corner pixels directly and reconstructs the 2 × 6 slot grid. |
 | **Application runtime** | Four screw-box centres from `screw.pt`. A separate white mark identifies K0, and the long edge identifies the K1 direction. | A homography places the calibrated first-to-last slot grid in the current image. Rays through those pixels intersect the measured rack plane. [Runtime assembly](../tube_grabber/app.py) · [Rack landmarks](../tube_grabber/vision/rack_pose.py) |
 
-The local SURF prototype contains an iterative `solvePnP` stage fed by corners extracted from a rack mask. The position example adapts that geometric stage to the repository’s millimetre convention. Its input boundary is the four ordered pixels, so the same calculation can be examined independently of how the corners were obtained. The current application uses the screw detector for rack observation. [Upstream snapshot at `4dbf1c7`](https://github.com/TianenZhou/tubeGrabber/tree/4dbf1c750849b2dc5c54c76313426afc811a4410)
+The position example accepts four ordered corners directly. This makes it possible to check pose and slot geometry independently of the corner detector. The application assembles the screw detector and depth-plane observer in its runtime pipeline.
 
 ### From screw detections to a grasp target
 
@@ -90,7 +86,7 @@ The local SURF prototype contains an iterative `solvePnP` stage fed by corners e
 
 ## 5. Experimental results
 
-The following values come from the SURF poster. The perception scores, physical position errors and stage success rates describe three different measurements.
+The following values come from the project poster. The perception scores, physical position errors and stage success rates describe three different measurements.
 
 ### Perception and localisation
 
@@ -103,7 +99,7 @@ The poster reports 72 localisation measurements across the twelve slots and an o
 
 ![The poster’s slot-level heatmap and region boxplots. The smallest slot mean is 3.4 mm at R2C3 and the largest is 6.1 mm at R1C6.](figures/localization-error.png)
 
-*Figure 4. Slot-wise mean 3D localisation error and its distribution by rack region. Source: SURF project poster, 3D Localization Error panel. Each heatmap value is in millimetres.*
+*Figure 4. Slot-wise mean 3D localisation error and its distribution by rack region. The data come from the 3D Localization Error panel of the project poster. Each heatmap value is in millimetres.*
 
 ### Independent manipulation stages
 

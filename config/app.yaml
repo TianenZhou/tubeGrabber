@@ -2,7 +2,7 @@
 
 runtime:
   # fake: no hardware; real: D435 + RealMan arm + gripper
-  # Keep fake until every item in docs/LAB_CHECKLIST.md has passed.
+  # For offline use, select fake. Hardware setup and checks are in docs/USAGE.md.
   mode: real
   require_enter_before_motion: true
   save_debug_images: true

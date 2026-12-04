@@ -1,4 +1,4 @@
-"""Four-corner planar PnP from the SURF prototype, in the runtime's mm units.
+"""Four-corner planar PnP for rack pose estimation in millimetres.
 
 Input pixels follow physical K0, K1, K2, K3 order. This module consumes
 corner measurements and has no dependency on a detector or a robot.

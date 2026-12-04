@@ -1,7 +1,7 @@
 [project]
 name = "tube-grabber"
 version = "0.1.0"
-description = "Final runtime for vision-guided test-tube rack manipulation."
+description = "Geometry-guided RGB-D perception and test-tube transfer."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

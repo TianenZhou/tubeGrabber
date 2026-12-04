@@ -13,7 +13,7 @@ from tube_grabber.core.errors import ConfigError
 class ConfigTest(unittest.TestCase):
     def test_default_config_loads(self) -> None:
         config = load_config()
-        self.assertEqual(config["runtime"]["mode"], "fake")
+        self.assertEqual(config["runtime"]["mode"], "real")
         self.assertEqual(config["vision"]["cap"]["class_names"][0], "item")
         self.assertEqual(config["vision"]["screw"]["class_names"][0], "item")
         self.assertEqual(

@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import unittest
 
+from tests.support import offline_config
 from tube_grabber.app import build_runtime
-from tube_grabber.config import load_config
 from tube_grabber.diagnostics import format_observation
 
 
 class DiagnosticsTests(unittest.TestCase):
     def test_observation_includes_slot_state_and_coordinates(self) -> None:
-        runtime = build_runtime(load_config())
+        runtime = build_runtime(offline_config())
         observation = runtime.workflow.scan("rack_1")
 
         output = format_observation(observation)

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="550" viewBox="0 0 1040 550" role="img" aria-labelledby="title desc">
+<title id="title">Research pipeline for rack slots and tube caps</title>
+<desc id="desc">Aligned RGB-D splits into a four-corner PnP branch for all twelve slots and a cap detection and depth branch. Both sets of camera-frame points pass through wrist calibration to yield base-frame targets.</desc>
+<rect width="1040" height="550" rx="15" fill="#f6f7f4"/>
+<rect x="290" y="17" width="460" height="50" rx="10" fill="#213e49" stroke="#213e49"/>
+<text x="520" y="49" font-family="Arial,Helvetica,sans-serif" fill="#ffffff" font-size="21" font-weight="600" text-anchor="middle">Wrist camera  ·  Aligned colour and depth</text>
+<path d="M520 67 V80 H260 V99" stroke="#47606c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M256 94 L260 100 L264 94" stroke="#47606c" stroke-width="2" fill="none"/>
+<path d="M520 80 H780 V99" stroke="#47606c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M776 94 L780 100 L784 94" stroke="#47606c" stroke-width="2" fill="none"/>
+<rect x="21" y="104" width="488" height="227" rx="10" fill="#e8f2f1" stroke="#c0d9d5"/>
+<rect x="531" y="104" width="488" height="227" rx="10" fill="#fbf1e2" stroke="#e7d7bf"/>
+<text x="44" y="139" font-family="Arial,Helvetica,sans-serif" fill="#204e51" font-size="24" font-weight="600" text-anchor="start">Rack pose and slot centres</text>
+<text x="554" y="139" font-family="Arial,Helvetica,sans-serif" fill="#754314" font-size="24" font-weight="600" text-anchor="start">Tube-cap position</text>
+<text x="44" y="169" font-family="Arial,Helvetica,sans-serif" fill="#18333a" font-size="18" font-weight="400" text-anchor="start">Four ordered corners from YOLO Pose</text>
+<text x="554" y="169" font-family="Arial,Helvetica,sans-serif" fill="#18333a" font-size="18" font-weight="400" text-anchor="start">Cap box from YOLO Detect + aligned depth</text>
+<rect x="81" y="201" width="272" height="65" rx="2" fill="none" stroke="#45817f"/>
+<circle cx="102" cy="217" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="102" cy="248" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="148" cy="217" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="148" cy="248" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="194" cy="217" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="194" cy="248" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="240" cy="217" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="240" cy="248" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="286" cy="217" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="286" cy="248" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="332" cy="217" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="332" cy="248" r="6" fill="#fff" stroke="#579495" stroke-width="2"/>
+<circle cx="81" cy="201" r="3" fill="#204e51" stroke="#204e51" stroke-width="2"/>
+<text x="46" y="202" font-family="Arial,Helvetica,sans-serif" fill="#285456" font-size="14" font-weight="600" text-anchor="start">K0</text>
+<circle cx="353" cy="201" r="3" fill="#204e51" stroke="#204e51" stroke-width="2"/>
+<text x="362" y="202" font-family="Arial,Helvetica,sans-serif" fill="#285456" font-size="14" font-weight="600" text-anchor="start">K1</text>
+<circle cx="353" cy="266" r="3" fill="#204e51" stroke="#204e51" stroke-width="2"/>
+<text x="362" y="274" font-family="Arial,Helvetica,sans-serif" fill="#285456" font-size="14" font-weight="600" text-anchor="start">K2</text>
+<circle cx="81" cy="266" r="3" fill="#204e51" stroke="#204e51" stroke-width="2"/>
+<text x="46" y="274" font-family="Arial,Helvetica,sans-serif" fill="#285456" font-size="14" font-weight="600" text-anchor="start">K3</text>
+<text x="44" y="309" font-family="Arial,Helvetica,sans-serif" fill="#183e40" font-size="18" font-weight="600" text-anchor="start">Planar PnP + rack geometry → 12 slot points</text>
+<rect x="570" y="194" width="100" height="77" rx="3" fill="none" stroke="#b78148"/>
+<circle cx="620" cy="232" r="24" fill="#d88145" stroke="#b36638" stroke-width="2"/>
+<rect x="613" y="225" width="14" height="14" rx="1" fill="#fff2d1" stroke="#96561c"/>
+<text x="689" y="226" font-family="Arial,Helvetica,sans-serif" fill="#68492f" font-size="18" font-weight="400" text-anchor="start">Centre pixel (u, v)</text>
+<text x="689" y="252" font-family="Arial,Helvetica,sans-serif" fill="#68492f" font-size="17" font-weight="400" text-anchor="start">Valid depth near the centre</text>
+<text x="554" y="309" font-family="Arial,Helvetica,sans-serif" fill="#654222" font-size="18" font-weight="600" text-anchor="start">Back-project pixel and depth → cap point</text>
+<path d="M265 332 V355 H389 V378" stroke="#47606c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M385 373 L389 379 L393 373" stroke="#47606c" stroke-width="2" fill="none"/>
+<path d="M775 332 V355 H651 V378" stroke="#47606c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M647 373 L651 379 L655 373" stroke="#47606c" stroke-width="2" fill="none"/>
+<rect x="177" y="383" width="686" height="65" rx="10" fill="#fff" stroke="#b5c5cd"/>
+<text x="520" y="409" font-family="Arial,Helvetica,sans-serif" fill="#213e49" font-size="22" font-weight="600" text-anchor="middle">Eye-in-hand transformation</text>
+<text x="520" y="434" font-family="Arial,Helvetica,sans-serif" fill="#3f5e68" font-size="18" font-weight="400" text-anchor="middle">Camera → end effector → right-arm base</text>
+<path d="M520 449 V464 H280 V481" stroke="#47606c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M276 476 L280 482 L284 476" stroke="#47606c" stroke-width="2" fill="none"/>
+<path d="M520 464 H760 V481" stroke="#47606c" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M756 476 L760 482 L764 476" stroke="#47606c" stroke-width="2" fill="none"/>
+<rect x="92" y="486" width="376" height="45" rx="10" fill="#dae9e6" stroke="#bbd4ce"/>
+<rect x="572" y="486" width="376" height="45" rx="10" fill="#f3e6d5" stroke="#dfccb1"/>
+<text x="280" y="515" font-family="Arial,Helvetica,sans-serif" fill="#204e51" font-size="19" font-weight="600" text-anchor="middle">Placement target  ·  slot centre</text>
+<text x="760" y="515" font-family="Arial,Helvetica,sans-serif" fill="#754314" font-size="19" font-weight="600" text-anchor="middle">Grasp target  ·  tube cap</text>
+</svg>

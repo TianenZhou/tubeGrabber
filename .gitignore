@@ -15,10 +15,8 @@ dist/
 .idea/
 .vscode/
 .DS_Store
-artifacts/*
-!artifacts/.gitkeep
+artifacts/
 models/*.pt
-!models/.gitkeep
 training/tube_slots.yaml
 training/rack_pose.yaml
 datasets/
